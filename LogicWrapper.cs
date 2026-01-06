@@ -9,8 +9,8 @@ static class LogicWrapper
 
     const string ResultsFilePath = "listings.json";
     static HashSet<string> listingsUrls = new();
-    const int MinValueOfMeters = 55;
-    const int MaxValueOfRent = 5000;
+    const int MinValueOfMeters = 45;
+    const int MaxValueOfRent = 3500;
 
     public static async Task RunAsync()
     {
@@ -31,18 +31,18 @@ static class LogicWrapper
 
         //district selection
         await page.ClickAsync("div[data-listkey='malopolskie/krakow/krakow/krakow/czyzyny']");
-        await page.ClickAsync("div[data-listkey='malopolskie/krakow/krakow/krakow/grzegorzki']");
-        await page.ClickAsync("div[data-listkey='malopolskie/krakow/krakow/krakow/krowodrza']");
-        await page.ClickAsync("div[data-listkey='malopolskie/krakow/krakow/krakow/podgorze']");
-        await page.ClickAsync("div[data-listkey='malopolskie/krakow/krakow/krakow/pradnik-bialy']");
-        await page.ClickAsync("div[data-listkey='malopolskie/krakow/krakow/krakow/pradnik-czerwony']");
-        await page.ClickAsync("div[data-listkey='malopolskie/krakow/krakow/krakow/stare-miasto']");
+        // await page.ClickAsync("div[data-listkey='malopolskie/krakow/krakow/krakow/grzegorzki']");
+        // await page.ClickAsync("div[data-listkey='malopolskie/krakow/krakow/krakow/krowodrza']");
+        // await page.ClickAsync("div[data-listkey='malopolskie/krakow/krakow/krakow/podgorze']");
+        // await page.ClickAsync("div[data-listkey='malopolskie/krakow/krakow/krakow/pradnik-bialy']");
+        // await page.ClickAsync("div[data-listkey='malopolskie/krakow/krakow/krakow/pradnik-czerwony']");
+        // await page.ClickAsync("div[data-listkey='malopolskie/krakow/krakow/krakow/stare-miasto']");
 
         //price input
-        await page.FillAsync("input[id='priceMax']", "4000");
+        await page.FillAsync("input[id='priceMax']", $"{MaxValueOfRent}"); //max rent value input
 
         //square meters minimum input
-        await page.FillAsync("input[id='areaMin']", "55");
+        await page.FillAsync("input[id='areaMin']", $"{MinValueOfMeters}"); //min square meters input
 
         //click search button
         await page.ClickAsync("button[id='search-form-submit']");
